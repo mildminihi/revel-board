@@ -53,6 +53,9 @@
             border-radius: 20px;
             margin-bottom: 30px;
             border: 2px solid rgba(251, 191, 36, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
         .control-group {
@@ -142,6 +145,7 @@
             position: relative;
             width: 100%;
             max-width: 900px;
+            aspect-ratio: 16 / 9;
             margin: 0 auto;
             border-radius: 15px;
             overflow: hidden;
@@ -159,6 +163,7 @@
             width: 100vw;
             height: calc(100vh - 200px);
             border-radius: 0;
+            aspect-ratio: auto;
         }
 
         #imagePreview {
@@ -289,8 +294,18 @@
                 grid-template-columns: 1fr;
             }
 
-            .tile {
-                font-size: 0.7em;
+            .controls-panel {
+                padding: 18px;
+            }
+
+            .board-container {
+                max-width: 100%;
+                height: 60vh;
+                aspect-ratio: auto;
+            }
+
+            .placeholder {
+                padding: 30px;
             }
         }
     </style>
@@ -298,6 +313,11 @@
 
 <body>
     <div class="container">
+        <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+            <a href="https://www.youtube.com/@STAYGO" target="_blank" rel="noopener noreferrer">
+                <img src="staygo-logo.png" alt="StayGo Logo" style="width: 220px; max-width: 60vw; height: auto;">
+            </a>
+        </div>
         <h1>📸 Guess the Photo</h1>
         <p class="game-subtitle">Reveal tiles to guess what the photo is!</p>
 
