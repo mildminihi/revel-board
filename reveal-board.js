@@ -127,6 +127,10 @@ class RevealBoardGame {
         this.tilesOverlay.style.gridTemplateRows = `repeat(${this.rows}, 1fr)`;
         this.tilesOverlay.style.gridTemplateColumns = `repeat(${this.columns}, 1fr)`;
 
+        // Compute a font size that scales with grid density
+        const maxGrid = Math.max(this.rows, this.columns);
+        const fontSize = Math.max(10, Math.min(28, Math.floor(220 / maxGrid)));
+
         // Create tiles
         let tileNumber = 1;
         for (let row = 0; row < this.rows; row++) {
@@ -137,10 +141,8 @@ class RevealBoardGame {
                 tile.dataset.col = col;
                 tile.dataset.number = tileNumber;
                 
-                // Show number if tiles are not too small
-                if (this.totalTiles <= 200) {
-                    tile.textContent = tileNumber;
-                }
+                tile.textContent = tileNumber;
+                tile.style.fontSize = `${fontSize}px`;
                 
                 tile.addEventListener('click', () => this.revealTile(tile));
                 
